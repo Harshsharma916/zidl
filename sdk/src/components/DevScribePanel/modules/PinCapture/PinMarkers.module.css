@@ -1,0 +1,110 @@
+/* Full-viewport, click-through layer of pulsing markers at pinned-bug spots.
+   Sits just below the panel so the panel covers any marker beneath it — and
+   below the draw layer (2147480000), because the drawing chrome (toolbar, the
+   properties panel) shares a stacking context with the canvas and can't be
+   raised above the markers on its own. The canvas is transparent, so markers
+   still read through it everywhere a stroke isn't drawn over them. */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147479999;
+  pointer-events: none;
+}
+.marker {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--zidl-pin-color, #ff4d4f);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.85),
+    0 1px 3px rgba(0, 0, 0, 0.4);
+}
+/* the radiating ring */
+.marker::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--zidl-pin-color, #ff4d4f);
+  animation: zidl-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes zidl-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* The pin the panel is pointing at — the task you just selected, or the one a
+   jump landed on. Louder on three axes at once — size, a halo, and a faster
+   pulse — because one alone is not enough to pick it out of a cluster of
+   identically coloured dots, and a selected pin has to be findable across a
+   whole screen rather than merely distinguishable from its neighbour.
+   Transitioned so it settles back into the crowd rather than snapping, which
+   would read as a glitch. */
+.focused {
+  z-index: 1;
+  transform: translate(-50%, -50%) scale(1.6);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 0 7px color-mix(in srgb, var(--zidl-pin-color, #ff4d4f) 45%, transparent),
+    0 2px 10px rgba(0, 0, 0, 0.55);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.focused::after {
+  animation-duration: 0.9s;
+}
+
+/* The emphasis is decoration on top of a position the panel already reports;
+   anyone who asked for less motion still gets the size and halo. */
+@media (prefers-reduced-motion: reduce) {
+  .marker::after {
+    animation: none;
+  }
+  .focused {
+    transition: none;
+  }
+}
+
+/* Select style: the element itself, bordered. The see-through fill is kept
+   for the one that matters now — the selected task, or the hover preview. */
+.outline {
+  position: fixed;
+  box-sizing: border-box;
+  border: 2px solid var(--zidl-pin-color, #6965db);
+  border-radius: 3px;
+  pointer-events: none;
+  transition: box-shadow 0.2s ease;
+}
+.outlineFilled {
+  background: color-mix(in srgb, var(--zidl-pin-color, #6965db) 12%, transparent);
+}
+.outlineFocused {
+  z-index: 1;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--zidl-pin-color, #6965db) 30%, transparent);
+}
+.outlineLabel {
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  margin-bottom: 2px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--zidl-pin-color, #6965db);
+  color: #fff;
+  font: 600 10px/1.5 system-ui, sans-serif;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .outline {
+    transition: none;
+  }
+}
+

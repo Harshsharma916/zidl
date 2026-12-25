@@ -1,0 +1,396 @@
+/* Layers sit just below INT_MAX so they clear any host content, while leaving a
+   few thousand of headroom above for antd popups (modal → select → image
+   preview) whose z-index is derived from theme.zIndexPopupBase. */
+.toggle {
+  /* The button has no fixed width — it shrink-wraps the "Zidl" label — so the
+     tucked offsets are expressed as "how much stays on screen" and solved from
+     the element's own width (100%) rather than hard-coded pixels.
+     Resting sliver, and how far it peeks back out on hover: */
+  --edge-gap: 16px;
+  --tuck-visible: 16px;
+  --tuck-peek: 44px;
+
+  position: fixed;
+  bottom: 16px;
+  right: var(--edge-gap);
+  z-index: 2147480003;
+}
+
+/* Slides to/from the tucked (edge-parked) position.
+
+   Held back until the phase actually moves (see useLauncherReveal). The shadow
+   root's stylesheet is injected asynchronously, so on a reload that comes back
+   already hidden the transform and the transition would land in the same style
+   recalculation and animate the button out from its resting spot — a flash of
+   the very button the reader dismissed. */
+.toggle.animated {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tucked, in three positions. Fixed positioning means the off-screen part never
+   adds a scrollbar to the host page. Each shift is (own width + the right gap it
+   has to cross) − however much is meant to stay on screen.
+
+   `parking` is the beat right after the ×: the sliver is still there, so the
+   click has a visible result and the reader learns which edge it went to.
+   `gone` keeps nothing on screen — the bottom-right hot corner is the way back
+   (see useLauncherReveal). `revealed` is that corner having been asked. */
+.toggle.tucked.parking {
+  transform: translateX(calc(100% + var(--edge-gap) - var(--tuck-visible)));
+}
+.toggle.tucked.gone {
+  transform: translateX(calc(100% + var(--edge-gap)));
+}
+.toggle.tucked.revealed {
+  transform: translateX(0);
+}
+/* Nudge a bit more into view on hover so the sliver reads as grabbable. Only
+   while parking — once it is gone there is nothing left to hover. */
+.toggle.tucked.parking:hover {
+  transform: translateX(calc(100% + var(--edge-gap) - var(--tuck-peek)));
+}
+
+/* On touch `parking` is where a dismissed launcher stays for good, so the sliver
+   rests at a thumb-sized width instead of the 16px hover teaser. */
+@media (pointer: coarse) and (hover: none) {
+  .toggle {
+    --tuck-visible: var(--tuck-peek);
+  }
+}
+
+/* Sits above where the button was, and never eats the hover it is describing. */
+.tuckHint {
+  position: fixed;
+  right: 16px;
+  bottom: 64px;
+  z-index: 2147480003;
+  max-width: 240px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  animation: tuckHintIn 0.18s ease-out;
+}
+@keyframes tuckHintIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tuckHint {
+    animation: none;
+  }
+}
+
+/* Small dismiss (×) at the button's top-right corner. */
+.tuckBtn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: background 0.12s;
+}
+.tuckBtn:hover {
+  background: #ededed;
+}
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  z-index: 2147480002;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: none;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  overflow: hidden; /* clip header/content dividers */
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+/* The left edge, dragged to widen the panel. A thin line shows on hover. */
+.panelGrip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  z-index: 2;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.panelGrip::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--primary);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.panelGrip:hover::after,
+.panelGrip:focus-visible::after,
+.panelGrip[data-dragging]::after {
+  opacity: 1;
+}
+.panelGrip:focus-visible {
+  outline: none;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px 4px 14px;
+}
+
+/* Project on the left, the drawer's view icons on the right. */
+.subheader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.subheader :global(.ant-btn) {
+  border-color: transparent;
+  box-shadow: none;
+  font-weight: 600;
+  color: var(--text-bright);
+}
+.subheader :global(.ant-btn:hover) {
+  background: var(--bg-hover);
+}
+.viewToggles {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.toggleDivider {
+  width: 1px;
+  height: 14px;
+  margin: 0 4px;
+  background: var(--border);
+}
+.viewToggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: var(--ds-radius);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.viewToggle:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.viewToggle:disabled {
+  opacity: 0.4;
+  background: transparent;
+  cursor: default;
+}
+.viewToggleOn {
+  background: var(--bg-active);
+  color: var(--text-bright);
+}
+/* The AI chat's mark: a small paper chip carrying a four-point star. */
+.spark {
+  display: inline-grid;
+  place-items: center;
+  /* 24 in the 26px header button leaves a 1px inset; the rail's 34px button
+     has room to spare. The glyph grows with it — at 0.7rem the ✦ read small
+     beside the 17px lucide icons it sits next to. */
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--paper, var(--bg-surface));
+  color: var(--ink, var(--text-bright));
+  font-size: 0.85rem;
+  line-height: 1;
+}
+/* Its button: at rest the paper chip sits on the grey "on" tone; selected,
+   the grey goes and the chip inverts to ink. Doubled classes outrank
+   .viewToggle and .railBtn, declared elsewhere in this file. */
+.aiToggle.aiToggle {
+  background: var(--bg-active);
+}
+.aiToggle.aiToggle:hover {
+  background: var(--bg-hover);
+}
+.aiToggleOn.aiToggleOn,
+.aiToggleOn.aiToggleOn:hover {
+  background: transparent;
+}
+.aiToggleOn .spark {
+  background: var(--ink, var(--text-bright));
+  color: var(--paper, var(--bg-surface));
+}
+.viewCount {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  min-width: 12px;
+  height: 12px;
+  padding: 0 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 1;
+  color: #fff;
+  background: var(--primary);
+  border-radius: 999px;
+}
+
+/* Collapsed rail: a slim strip parked at the right edge showing the tab icons. */
+.rail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2147480002;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px;
+  background: var(--bg-surface);
+  border: none;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+.railTabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.railBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.railBtn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.railBtnActive {
+  background: var(--bg-active);
+  color: var(--text-bright);
+}
+.railBadge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  color: #fff;
+  background: var(--primary);
+  border-radius: 999px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+}
+/* The pin cursor is the toolbar's own map-pin glyph, filled and given a white
+   rim so it reads on any host background — the same trick as the draw cursor in
+   shadowStyles.ts. Hotspot at the pin's tip. Falls back to a crosshair if the
+   data URI can't load. */
+.captureLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147480001;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'%3E%3Cpath d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0Z' fill='%236965db' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='10' r='2.6' fill='%23fff'/%3E%3C/svg%3E") 13 24, crosshair;
+}
+/* Comment mode: the comment bubble itself with a plus, hotspot at its square
+   bottom-left corner — the point a saved bubble is anchored by. */
+.captureLayerComment {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'%3E%3Cpath d='M3 21v-9a9 9 0 1 1 9 9Z' fill='%236965db' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M12 8.5v7M8.5 12h7' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 3 23, crosshair;
+}
+/* Select style: an arrow, like an inspector; the outline under it shows the pick. */
+.captureLayerSelect {
+  cursor: default;
+}
+.drawLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147480000;
+}
+
+/* While picking an element, everything Zidl lays over the page steps aside
+   (see revealHost). The toolbar is not marked, so it stays. */
+:global(.zidl-revealing) [data-zidl-chrome] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Looking under the panel at a pin it covers (see usePanelPeek). */
+:global(.zidl-peeking) [data-zidl-occluder] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* "Pick a project…" sits on its own row under the header. Inside the header it
+   competed with the tool icons for width and wrapped into a column. */
+.projectAsk {
+  padding: 6px 14px 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}

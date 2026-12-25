@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#0a0a0a"/>
+  <!-- annotation pin: the core Zidl motif -->
+  <circle cx="16" cy="15" r="6.5" fill="#ededed"/>
+  <path d="M16 21.5 L16 27" stroke="#ededed" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="16" cy="15" r="2.4" fill="#0a0a0a"/>
+</svg>

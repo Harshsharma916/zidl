@@ -1,0 +1,19 @@
+// "Zidl" outlined from Geist Bold, which is under the SIL Open Font License.
+const PATH =
+  "M0 722V598L339 140H16V12H527V136L183 595H540V722ZM633 722V186H783V722ZM630 121V0H785V121ZM1105 734Q1037 734 988 700Q938 666 912 603Q885 540 885 454Q885 369 912 306Q939 243 989 209Q1038 174 1105 174Q1162 174 1204 198Q1245 221 1267 263V12H1417V722H1273L1270 644Q1248 687 1204 710Q1161 734 1105 734ZM1154 619Q1190 619 1215 600Q1240 582 1254 545Q1267 508 1267 454Q1267 400 1254 363Q1240 327 1215 308Q1190 290 1154 290Q1102 290 1071 334Q1040 378 1040 454Q1040 529 1071 574Q1102 619 1154 619ZM1688 722Q1623 722 1585 689Q1548 656 1548 583V12H1698V567Q1698 590 1709 600Q1720 611 1741 611H1777V722Z";
+
+/** The Zidl name as a drawing, in the surrounding text colour. */
+export default function Wordmark({ height }: { height: number }) {
+  return (
+    <svg
+      role="img"
+      aria-label="Zidl"
+      viewBox="0 0 1777 734"
+      height={height}
+      width={(height * 1777) / 734}
+      style={{ display: "block", flex: "none" }}
+    >
+      <path d={PATH} fill="currentColor" />
+    </svg>
+  );
+}

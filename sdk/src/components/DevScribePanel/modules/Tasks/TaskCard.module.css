@@ -1,0 +1,50 @@
+/* A list row, not a panel: severity is the left edge, and the rest is quiet
+   until hovered. */
+.card {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  border-radius: var(--ds-radius);
+  background: var(--bg-surface);
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+/* Glass rather than fill: the panel behind the row is opaque, so the look comes
+   from a translucent wash over the surface, a lit top edge and a soft shadow —
+   a backdrop blur would have nothing to blur. `--control-bg` is the lightest
+   translucent tone in the panel; the old `--bg-hover` read as a selection. */
+.card:hover {
+  background:
+    linear-gradient(
+      var(--glass-highlight, rgba(255, 255, 255, 0.5)),
+      transparent 60%
+    ),
+    var(--control-bg, rgba(0, 0, 0, 0.05));
+  background-color: var(--bg-surface);
+  border-color: var(--glass-border, var(--border));
+  box-shadow: 0 1px 6px var(--glass-shadow, rgba(0, 0, 0, 0.12));
+}
+/* The open task, said with the edge alone: a filled row competes with the
+   drawer showing that same task. */
+.selected {
+  border-color: var(--text-muted);
+}
+.desc.desc {
+  margin: 0;
+  font-size: 12px;
+}
+.meta {
+  min-width: 0;
+  font-size: 11px;
+}
+/* Secondary actions show on hover, so the row stays quiet at rest. */
+.hoverOnly {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.card:hover .hoverOnly,
+.hoverOnly:focus-visible {
+  opacity: 1;
+}

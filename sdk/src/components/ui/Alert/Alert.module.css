@@ -1,0 +1,78 @@
+/* A light grey card for every tone; the tone only colours the icon. The grey
+   is the text colour faintly over the surface, so it lifts in both themes. */
+.alert {
+  --tone: #3b82f6;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 30px 9px 10px;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+  border-radius: var(--ds-radius, 8px);
+  background: color-mix(in srgb, var(--text, #1b1a24) 5%, var(--bg-surface, #fff));
+  color: var(--text);
+}
+/* Info is neutral: the icon takes the text colour (black in light, white in dark). */
+.info {
+  --tone: var(--text-bright, #1b1a24);
+}
+.warning {
+  --tone: #e8a317;
+}
+.error {
+  --tone: #e5484d;
+}
+.success {
+  --tone: #30a46c;
+}
+.icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--tone);
+}
+.body {
+  flex: 1;
+  min-width: 0;
+}
+.title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-bright, var(--text));
+}
+.description {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.close:focus-visible {
+  outline: 2px solid var(--primary, #6965db);
+  outline-offset: 1px;
+}

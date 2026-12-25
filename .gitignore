@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+# A copy of the built panel, made by `npm run build:sandbox`.
+sandbox/public/zidl/
+test-results/
+playwright-report/

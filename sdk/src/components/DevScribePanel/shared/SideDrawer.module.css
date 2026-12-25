@@ -1,0 +1,34 @@
+/* Docked flush against the panel's left edge, full height; `right` is inline. */
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 2147480002;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px 8px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* The only scroller: the header stays put while the content scrolls under it. */
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+}

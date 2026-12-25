@@ -1,0 +1,177 @@
+/* Comment bubbles take the pointer, so they sit above the draw layer
+   (2147480000) with the capture layer, and below the panel. */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147480001;
+  pointer-events: none;
+}
+
+/* A Figma-style pin: round, with the corner at the pinned point. */
+.bubble {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  transform: translate(0, -100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50% 50% 50% 0;
+  border: 2px solid #fff;
+  color: #fff;
+  font: 600 13px/1 system-ui, sans-serif;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.bubble:hover,
+.bubbleOpen {
+  transform: translate(0, -100%) scale(1.12);
+}
+.bubbleCount {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--bg-surface, #fff);
+  color: var(--text, #1b1b1f);
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.composer {
+  position: fixed;
+  z-index: 2147480002;
+  padding: 10px;
+  border-radius: var(--ds-radius, 12px);
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  background: var(--bg-surface, #fff);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+}
+.hint {
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: var(--text-muted, #868e96);
+}
+
+.popover {
+  width: 290px;
+}
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.threadActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+  margin: -4px -4px 0 0;
+}
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.message {
+  display: flex;
+  gap: 8px;
+}
+.messageBody {
+  min-width: 0;
+  flex: 1;
+}
+.messageHead {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.author {
+  font-weight: 600;
+  font-size: 12px;
+}
+.time {
+  font-size: 11px;
+  color: var(--text-muted, #868e96);
+}
+.text {
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.mention {
+  color: var(--color-primary, #6965db);
+  font-weight: 600;
+}
+
+.avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.row {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius);
+  background: var(--bg-surface);
+  cursor: pointer;
+}
+.row:hover {
+  background-color: var(--control-bg, rgba(0, 0, 0, 0.04));
+}
+.rowSelected {
+  border-color: var(--text-muted);
+}
+.rowBody {
+  min-width: 0;
+  flex: 1;
+}
+.rowText.rowText {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+.rowMeta {
+  display: flex;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted, #868e96);
+}
+.rowActions {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  gap: 0;
+  padding: 1px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.row:hover .rowActions,
+.rowActions:focus-within {
+  opacity: 1;
+}

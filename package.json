@@ -1,0 +1,41 @@
+{
+  "name": "zidl",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Point at what is broken in your running app, and fix it with AI.",
+  "license": "MIT",
+  "workspaces": [
+    "sdk",
+    "sandbox",
+    "bridge"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "notices": "node scripts/notices.mjs",
+    "typecheck": "tsc --noEmit -p sdk/tsconfig.json",
+    "build": "npm run build:cdn -w @zidl/sdk",
+    "build:sandbox": "npm run build -w @zidl/sdk && mkdir -p sandbox/public/zidl && cp sdk/dist/embed.* sdk/dist/excalidraw.js sdk/dist/agent.js sdk/dist/capture.js sandbox/public/zidl/",
+    "dev": "npm run build:sandbox && npm run dev -w @zidl/sandbox",
+    "serve": "npm run build -w @zidl/sdk && { trap 'kill 0' EXIT; npm run watch -w @zidl/sdk & node sdk/serve.mjs; }"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "fake-indexeddb": "^6.2.5",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.4",
+    "vitest": "^2.1.9"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

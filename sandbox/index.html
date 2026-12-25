@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Zidl Sandbox</title>
+    <style>* { color: red !important; background: yellow !important; }</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- The key comes only from this tag. Vite fills %VITE_ZIDL_KEY% from the
+         environment (the e2e run sets it); left unset, the placeholder reads as
+         no key and the panel runs in demo mode. -->
+    <script src="/zidl/embed.js" data-env="development" data-commit="sandbox-sha" data-zidl-key="%VITE_ZIDL_KEY%"></script>
+  </body>
+</html>

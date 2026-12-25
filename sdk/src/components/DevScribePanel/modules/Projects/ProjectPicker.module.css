@@ -1,0 +1,9 @@
+/* A capture is waiting on this choice. The panel has no focus token, so this
+   matches the :focus-visible ring used elsewhere: the ask should read as
+   focus, not as an error. */
+/* Doubled to outrank antd's own .ant-btn outline reset, the way .aiToggle
+   does in the overlay's stylesheet. */
+.asking.asking {
+  outline: 2px solid var(--primary, #6965db);
+  outline-offset: 2px;
+}

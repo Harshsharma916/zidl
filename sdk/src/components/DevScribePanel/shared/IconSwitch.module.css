@@ -1,0 +1,55 @@
+/* Mirrors the toolbar's draw/interact switch: two 26px slots in a pill. */
+.track {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--control-bg, rgba(0, 0, 0, 0.06));
+}
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 30px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--bg-surface, #fff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.18s ease;
+}
+.second .thumb {
+  transform: translateX(30px);
+}
+.option {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.option:hover {
+  color: var(--text);
+}
+.option[aria-checked="true"] {
+  color: var(--primary, #6965db);
+}
+.option:focus-visible {
+  outline: 2px solid var(--primary, #6965db);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .option {
+    transition: none;
+  }
+}

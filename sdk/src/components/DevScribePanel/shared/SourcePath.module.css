@@ -1,0 +1,105 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.icon {
+  flex: none;
+  color: var(--text-muted);
+}
+
+/* Monospace, and it is the DIRECTORY that gives way when the row is too narrow:
+   the filename and line are what identify the spot, so they are pinned and the
+   leading folders ellipsise instead. Laid out as flex rather than with a
+   right-to-left overflow trick, which reorders the parts it truncates. */
+.path {
+  display: flex;
+  align-items: baseline;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dir {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--text-muted);
+}
+.name {
+  flex: none;
+  color: var(--text-bright, var(--text));
+  font-weight: 600;
+}
+.line {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.copy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius, 6px);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+/* Revealed on approach, and always for keyboard users — an icon that is only
+   there on hover is invisible to anyone who never hovers. Keyed off the row so
+   the reveal works wherever the row is dropped, not just inside one block. */
+.row:hover .copy,
+.copy:focus-visible {
+  opacity: 1;
+}
+.copy:hover {
+  background: var(--control-hover, rgba(0, 0, 0, 0.08));
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy {
+    transition: none;
+  }
+}
+
+/* Wrapping variant: the row keeps its width and the path runs onto a second
+   line, rather than the directory ellipsising to hold one. */
+.rowWrap {
+  align-items: flex-start;
+  max-width: 100%;
+}
+.rowWrap .path {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.rowWrap .dir,
+.rowWrap .name,
+.rowWrap .line {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.rowWrap .dir {
+  flex: 0 1 auto;
+  text-overflow: clip;
+}
+.rowWrap .name {
+  flex: 0 1 auto;
+}
+.rowWrap .copy {
+  margin-top: -1px;
+}

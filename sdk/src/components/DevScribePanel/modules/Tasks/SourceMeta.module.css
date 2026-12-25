@@ -1,0 +1,60 @@
+/* The "where" block at the top of the task modal: file, then route. It is
+   context, not input — a quiet inset panel keeps it legible without competing
+   with the form fields below it.
+
+   The file row itself is shared/SourcePath, so one path renders identically
+   wherever it turns up. What is left here is the panel and the two rows only
+   this block has. */
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Sized by its content, as before — it just may never outgrow the modal. */
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 6px);
+  background: var(--control-bg, rgba(0, 0, 0, 0.04));
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.icon {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.path {
+  display: flex;
+  align-items: baseline;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-bright, var(--text));
+  font-weight: 600;
+}
+
+.route {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  /* A query string has no spaces to break at, so break anywhere. */
+  overflow-wrap: anywhere;
+}

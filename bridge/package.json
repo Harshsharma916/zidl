@@ -1,0 +1,32 @@
+{
+  "name": "zidl-bridge",
+  "version": "0.2.0",
+  "description": "Local bridge that lets the Zidl panel drive a locally installed Claude Code.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Harshsharma916/zidl.git",
+    "directory": "bridge"
+  },
+  "keywords": [
+    "zidl",
+    "claude-code",
+    "bridge",
+    "local"
+  ],
+  "type": "module",
+  "scripts": {
+    "prepublishOnly": "cd .. && npx vitest run --project bridge",
+    "release": "npm version patch --no-git-tag-version && npm publish && npm run release:commit",
+    "release:commit": "git commit --only package.json -m \"chore(bridge): release $npm_package_version\""
+  },
+  "bin": {
+    "zidl-bridge": "src/cli.js"
+  },
+  "files": [
+    "src/*.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

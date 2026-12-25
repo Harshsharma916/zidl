@@ -1,0 +1,30 @@
+/* The split "Open in code" control. It shares the card's exit row with "Jump to
+   pin", so it carries the same quiet text-button weight — two loud buttons at
+   the foot of every expanded card would out-shout the task itself. */
+.group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.openBtn {
+  font-size: 12px;
+  padding-inline-end: 4px;
+}
+
+/* The caret is a mode switch, not a second action: narrow, inked lighter, and
+   pulled tight against the button it belongs to so the pair reads as one
+   control rather than two. */
+.caret {
+  padding-inline: 2px;
+  color: var(--text-muted);
+}
+.group:hover .caret,
+.caret:focus-visible {
+  color: inherit;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

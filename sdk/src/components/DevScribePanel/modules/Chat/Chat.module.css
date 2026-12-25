@@ -1,0 +1,575 @@
+/* The chat fills the panel; the drawer slides over it, so a running agent is
+   never unmounted by opening the task list. */
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.drawer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+}
+.chat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.empty {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.emptyTitle {
+  padding: 0 6px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.pick {
+  padding: 5px 6px;
+  border: none;
+  border-radius: var(--ds-radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.pick:hover {
+  background: var(--bg-hover);
+}
+.thread {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* Long paths and URLs have no spaces: break them rather than scroll the thread sideways. */
+.message {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.message[data-role="user"] {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 8px 10px;
+  border-radius: var(--ds-radius);
+  background: var(--control-bg, rgba(0, 0, 0, 0.05));
+}
+.step {
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.step[data-error="true"] {
+  color: var(--danger, #cf3b3b);
+}
+/* A long turn is a column of one-word rows; folded, it is one. */
+.toolRun {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.toolRunToggle {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.toolRunToggle:hover {
+  color: var(--primary);
+}
+.composer {
+  padding: 8px 10px 10px;
+}
+.tip {
+  padding: 2px 2px 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+.tip b {
+  color: var(--text);
+}
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--bg-surface);
+}
+.input.input:focus,
+.input.input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+.boxTipped {
+  border-radius: var(--ds-radius-lg);
+}
+.chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 1px 4px 1px 6px;
+  border: 1px dashed var(--border);
+  border-radius: var(--ds-radius);
+  font-size: 12px;
+  color: var(--text);
+}
+/* A screenshot waiting to be sent: its thumbnail, removable like the chip. */
+.imageChip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 3px;
+  border: 1px dashed var(--border);
+  border-radius: var(--ds-radius);
+}
+/* The model cannot take it: say so before Send is pressed, not after. */
+.imageChipStuck {
+  border-color: var(--danger, #ff4d4f);
+}
+.imageThumb {
+  display: block;
+  max-width: 120px;
+  max-height: 64px;
+  border-radius: calc(var(--ds-radius) - 2px);
+}
+.footerBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.footerBtn:disabled:hover {
+  background: transparent;
+  color: var(--text-muted);
+}
+/* A screenshot in the thread: a thumbnail that opens full size. */
+.threadImage {
+  margin-bottom: 6px;
+}
+.threadImagePending {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--ds-radius);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.threadImage img {
+  max-width: 220px;
+  max-height: 160px;
+  border-radius: var(--ds-radius);
+  border: 1px solid var(--border);
+  object-fit: contain;
+}
+
+.chipLabel {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-style: italic;
+}
+.chipClear,
+.footerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.chipClear {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+.chipClear:hover,
+.footerBtn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.input.input {
+  padding: 2px 2px;
+  font-size: 13px;
+  resize: none;
+  outline: none;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.footerLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.footerBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ds-radius);
+}
+.footerBtnOn,
+.footerBtnOn:hover {
+  background: var(--bg-hover);
+  color: var(--primary);
+}
+.footerBtnRec,
+.footerBtnRec:hover {
+  background: var(--bg-hover);
+  color: var(--danger, #ff4d4f);
+}
+.recDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--danger, #ff4d4f);
+  animation: recPulse 1.2s ease-in-out infinite;
+}
+@keyframes recPulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.footerLink {
+  font-size: 12px;
+  color: var(--primary);
+}
+.footerLink:hover {
+  text-decoration: underline;
+}
+.model {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.connect {
+  /* margin: 0 10px; */
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-lg);
+  max-height: 60%;
+  overflow-y: auto;
+}
+/* Sits between the thread and the composer with a height of its own, so a run
+   that touched twenty files can't push the conversation off screen. */
+.changes {
+  flex: none;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.changesGrip {
+  flex: none;
+  height: 7px;
+  /* Straddles the border above, so the whole edge is the target. */
+  margin-top: -4px;
+  position: relative;
+  cursor: ns-resize;
+  touch-action: none;
+}
+/* A bar that shows up under the pointer, rather than a line always sitting there. */
+.changesGrip::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 28px;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: 1px;
+  background: var(--text-muted);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.changesGrip:hover::after,
+.changesGrip:focus-visible::after,
+.changesGrip[data-dragging="true"]::after {
+  opacity: 0.7;
+}
+.changesGrip:focus-visible {
+  outline: none;
+}
+.changesHeader {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.changesHeader:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+.changesChevron {
+  flex: none;
+  transition: transform 0.15s ease;
+}
+.changesChevron[data-collapsed="true"] {
+  transform: rotate(-90deg);
+}
+/* The scroller. Its height is dragged, so overflow lands here and not on the panel. */
+.changesBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.changeRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.diffHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.diffPath {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  word-break: break-all;
+}
+.diffCounts {
+  display: flex;
+  gap: 6px;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+.diffCountAdd {
+  color: var(--diff-add-bar);
+}
+.diffCountDel {
+  color: var(--diff-del-bar);
+}
+/* In the drawer: the body is the scroller, so the block itself only wraps.
+   Rows run edge to edge so their colour bands read as one continuous gutter. */
+.diffFull {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius);
+  background: var(--control-bg, rgba(0, 0, 0, 0.05));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.55;
+}
+.diffRow {
+  display: flex;
+  gap: 4px;
+  padding: 0 6px 0 0;
+  /* The bar is a border so +/- rows never shift against context rows. */
+  border-left: 2px solid transparent;
+  color: var(--text);
+}
+/* The sign repeats what the colour says, for anyone who can't see the colour. */
+.diffSign {
+  flex: none;
+  width: 8px;
+  text-align: center;
+  color: inherit;
+  opacity: 0.75;
+}
+.diffCode {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.diffRow[data-kind="add"] {
+  background: var(--diff-add-bg);
+  border-left-color: var(--diff-add-bar);
+  color: var(--diff-add-fg);
+}
+.diffRow[data-kind="del"] {
+  background: var(--diff-del-bg);
+  border-left-color: var(--diff-del-bar);
+  color: var(--diff-del-fg);
+}
+.diffRow[data-kind="hunk"] {
+  background: var(--diff-hunk-bg);
+  color: var(--diff-hunk-fg);
+}
+.diffRow[data-kind="meta"] {
+  color: var(--text-muted);
+}
+
+/* Send/stop: a quiet glyph on the footer line, matching the reference's
+   flat arrow rather than a filled disc. */
+.send.send {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text-muted);
+}
+.send.send:not(:disabled):hover {
+  background: var(--bg-hover);
+  color: var(--primary);
+}
+.send.send:disabled {
+  opacity: 0.45;
+}
+
+/* A rendered reply. Tight leading and small margins so a few bullets read as
+   one answer rather than a stack of paragraphs. */
+.md {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.mdPara {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.mdHeading {
+  font-weight: 600;
+  color: var(--text);
+}
+.mdItem {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.md > *,
+.mdItem > span {
+  min-width: 0;
+}
+.mdMarker {
+  flex: none;
+  color: var(--text-muted);
+}
+.mdCode {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--control-bg, rgba(0, 0, 0, 0.05));
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.mdBlock {
+  max-width: 100%;
+  margin: 0;
+  padding: 8px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius);
+  background: var(--control-bg, rgba(0, 0, 0, 0.05));
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+/* Three bars standing in for the first messages, so a slow thread reads as
+   loading rather than as an empty conversation. */
+.skeleton span {
+  display: block;
+  height: 10px;
+  margin: 8px 14px;
+  border-radius: 4px;
+  background: var(--control-bg);
+  animation: zidlPulse 1.2s ease-in-out infinite;
+}
+.skeleton span:nth-child(2) {
+  width: 80%;
+}
+.skeleton span:nth-child(3) {
+  width: 60%;
+}
+/* A tool call with no outcome yet: the same pulse, so "still going" reads the
+   same wherever it appears. */
+.step[data-state='running'] {
+  animation: zidlPulse 1.2s ease-in-out infinite;
+}
+@keyframes zidlPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Past chats rows: the title takes the room, the time stays on the right. */
+.pastChat {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  max-width: 280px;
+}
+.pastChatTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pastChatTime {
+  flex: none;
+  font-size: 11px;
+  color: var(--text-muted);
+}

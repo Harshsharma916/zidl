@@ -1,0 +1,63 @@
+/* The recorder's control surface: a cell of the drawing toolbar when there is
+   one, and the free-standing pill below when there is not. */
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Centered near the bottom, out of the panel's column. The z-index ties with
+   the pin capture layer (harmless — capture is only mounted while annotating)
+   and sits below the panel/rail (2147480002), so the panel covers the strip
+   rather than the other way round. */
+.free {
+  position: fixed;
+  z-index: 2147480001;
+  bottom: 16px;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--bg-surface);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+}
+
+/* Riding in the toolbar: the toolbar is the surface, so drop the strip's own.
+   Docked vertically there is only a 36px column, so the label goes and what is
+   left stacks — the dot still says whether a take is running. */
+.docked {
+  padding: 0 6px 0 2px;
+  color: var(--color-on-surface, #1b1b1f);
+}
+:global(.zidl-toolbar-vertical) .docked {
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0;
+}
+:global(.zidl-toolbar-vertical) .label {
+  display: none;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff4d4f;
+  animation: zidl-rec-pulse 1.4s ease-in-out infinite;
+}
+.paused .dot {
+  background: var(--border);
+  animation: none;
+}
+
+@keyframes zidl-rec-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}

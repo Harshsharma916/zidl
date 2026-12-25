@@ -1,0 +1,126 @@
+/* The task list's filter icon and its dropdown. */
+
+.filter {
+  color: var(--text-muted);
+}
+
+/* Reads as engaged both while open and while collapsed-but-filtering: the
+   second is the state that would otherwise be invisible. */
+.filterOn {
+  background: var(--bg-active);
+  color: var(--text-bright, var(--text));
+}
+
+/* Floating over the list, so it needs an opaque surface and its own shadow. */
+.dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 248px;
+  padding: 8px 10px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--ds-radius-lg, 8px);
+  background: var(--bg-surface);
+  box-shadow: 0 8px 24px var(--glass-shadow, rgba(0, 0, 0, 0.25));
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 20px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-bright, var(--text));
+}
+
+.clear.clear {
+  height: auto;
+  padding: 0;
+  font-size: 11px;
+  color: var(--primary);
+}
+
+/* Label on the left, control on the right, one line per filter. */
+.row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.rowTop {
+  align-items: start;
+}
+.rowTop .groupLabel {
+  padding-top: 3px;
+}
+
+.groupLabel {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.status :global(.ant-segmented-item-label) {
+  min-height: 20px;
+  line-height: 20px;
+  font-size: 11px;
+}
+
+.option {
+  font-size: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* The box is hidden; the pill's own fill shows the checked state. Doubled
+   class to outrank antd's wrapper reset. */
+.chip.chip {
+  position: relative;
+  align-items: center;
+  margin-inline-end: 0;
+  padding: 1px 8px 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 18px;
+  transition: background 0.12s, border-color 0.12s;
+}
+.chip.chip :global(.ant-checkbox) {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  opacity: 0;
+  border: 0;
+}
+.chip.chip :global(.ant-checkbox-label) {
+  padding-inline: 0;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.chip:hover {
+  background: var(--bg-hover);
+}
+.chip:global(.ant-checkbox-wrapper-checked) {
+  border-color: var(--text-muted);
+  background: var(--bg-active);
+  color: var(--text-bright, var(--text));
+}
+
+/* The same dot the task cards use, so a label reads by colour first. */
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 5px;
+  border-radius: 50%;
+}

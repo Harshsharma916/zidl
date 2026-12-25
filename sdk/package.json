@@ -1,0 +1,25 @@
+{
+  "name": "@zidl/sdk",
+  "version": "1.0.31",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rm -rf dist && vite build --mode development && vite build --mode development --config vite.excalidraw.config.ts && vite build --mode development --config vite.agent.config.ts && vite build --mode development --config vite.capture.config.ts && cp ../THIRD_PARTY_NOTICES.md dist/",
+    "build:cdn": "rm -rf dist && vite build --mode cdn && vite build --mode cdn --config vite.excalidraw.config.ts && vite build --mode cdn --config vite.agent.config.ts && vite build --mode cdn --config vite.capture.config.ts && cp ../THIRD_PARTY_NOTICES.md dist/",
+    "watch": "vite build --watch --mode development",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "0.18.1",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "antd": "^6.5.1",
+    "dexie": "^4.0.8",
+    "lucide-react": "^1.25.0",
+    "lucide-static": "^1.25.0",
+    "modern-screenshot": "^4.7.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "license": "MIT"
+}

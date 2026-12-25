@@ -1,0 +1,35 @@
+/* A setting with a two-way switch: the name (and a hint) left, the switch right. */
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.switchLabel {
+  display: block;
+  color: var(--text);
+  font-size: 14px;
+}
+.switchHint.switchHint {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* "AI model", with room for the connected dot beside it. */
+.labelRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* Green only carries the good news; the aria-label carries the meaning, so a
+   reader who cannot tell the colour apart still gets it. */
+.connectedDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #52c41a;
+  flex: none;
+}
